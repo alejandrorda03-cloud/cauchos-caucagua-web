@@ -21,6 +21,7 @@ Tras cada cambio relevante:
 No des ninguna tarea por terminada sin pasar este bucle.
 
 ## Estructura
+- Todo lo que se publica vive en `public/` (Netlify publica solo esa carpeta, según `netlify.toml`). La configuración del proyecto se queda fuera.
 - Web de varias páginas. Por ahora solo la Home, con estilo scrolling: secciones animadas al hacer scroll (reveals, secciones sticky, parallax suave).
 - Las demás páginas se añadirán más adelante con un diseño más sencillo, compartiendo cabecera, menú, pie y estilos con la Home.
 - Prepara desde ya el menú y la estructura de carpetas para añadir páginas fácilmente (estilos y scripts comunes compartidos; los de la Home, aparte).
