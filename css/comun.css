@@ -1,0 +1,134 @@
+/* Estilos comunes a todas las páginas (mobile-first). */
+
+:root {
+  --asfalto: #141413;
+  --texto: #f3f1ea;
+  --texto-suave: #b9b6ab;
+  --acento: #f2b705;
+  --ancho-max: 46rem;
+  --fuente: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--asfalto);
+  color: var(--texto);
+  font-family: var(--fuente);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cabecera común */
+
+.cabecera {
+  padding: 1.25rem 1.5rem;
+}
+
+.marca {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.marca span {
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+/* Página provisional */
+
+.proximamente {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: 2rem 1.5rem 5rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 9vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.texto {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 1.0625rem;
+  color: var(--texto-suave);
+  text-wrap: pretty;
+}
+
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.estado span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--acento);
+}
+
+@media (min-width: 48rem) {
+  .cabecera {
+    padding: 1.75rem 2.5rem;
+  }
+
+  .proximamente {
+    padding: 2rem 2rem 6rem;
+  }
+
+  .texto {
+    font-size: 1.1875rem;
+  }
+}
+
+/* Entrada suave: solo opacity y transform */
+
+@media (prefers-reduced-motion: no-preference) {
+  .proximamente > * {
+    animation: entrar 600ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  .proximamente > :nth-child(2) { animation-delay: 60ms; }
+  .proximamente > :nth-child(3) { animation-delay: 120ms; }
+  .proximamente > :nth-child(4) { animation-delay: 180ms; }
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
